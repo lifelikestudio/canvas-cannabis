@@ -3,7 +3,7 @@ const currentDate = new Date();
 let currentYear = currentDate.getFullYear();
 
 const CopyrightYear = () => {
-  footerCopyrightEl.innerHTML = currentYear;
+  if (footerCopyrightEl) footerCopyrightEl.innerHTML = currentYear;
 };
 
 export default CopyrightYear;
