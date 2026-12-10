@@ -1,6 +1,7 @@
 // prettier-ignore
 import { $segmentationSubmit, btnLoading, $modalBtn, defaultModalBtn } from '../../Buttons/ButtonsLoadingState';
 import gsap from 'gsap/all';
+import StoreOptions, { getMenuSlug, removeCurrentStore } from './StoreOptions';
 
 // Selectors
 // Global
@@ -42,13 +43,7 @@ const disableScroll = 'active-modal';
 
 const dutchieTopLevel = '/cannabis-store-menu/'; // top-level revised
 
-// Stores
-// const danforth = 'canvas'; // danforth main
-// const liberty = 'canvas-liberty'; // liberty main
-
-const danforth = 'danforth-dispensary?dtche%5B'; // danforth main revised
-const liberty = 'liberty-village-dispensary?dtche%5B'; // liberty main revised
-const utopiaLawrence = 'utopia-lawrence-dispensary?dtche%5B'; // utopia lawrence
+const menuQuery = '?dtche%5B'; // start of the Dutchie menu query
 
 // Destinations
 // const specials = 'specials'; // specials category
@@ -183,6 +178,7 @@ const closeModalHandler = () => {
 };
 
 const ShopSegmentation = () => {
+  StoreOptions($storeSelect);
   // Create a placeholder value in the select field
   // prettier-ignore
   $selectPlaceholder.attr({
@@ -222,15 +218,7 @@ const ShopSegmentation = () => {
     // check if currently on a menu page
     if (window.location.href.indexOf('cannabis-store-menu') > -1) {
       // remove the current menu from the select options
-      if (window.location.href.indexOf('danforth') > -1) {
-        $("#shop-segmentation-select option[value='danforth']").remove();
-      } else if (window.location.href.indexOf('liberty-village') > -1) {
-        $("#shop-segmentation-select option[value='liberty']").remove();
-      } else if (window.location.href.indexOf('utopia-lawrence') > -1) {
-        $(
-          "#shop-segmentation-select option[value='utopia-lawrence']"
-        ).remove();
-      }
+      removeCurrentStore($storeSelect);
       // change the header text
       $modalHeader.html('Please select another cannabis store location below');
       // change the body text
@@ -403,58 +391,19 @@ const ShopSegmentation = () => {
   });
   $segmentationForm.submit(function (e) {
     e.preventDefault();
+    const selectedStore = $storeSelect.val();
+    if (!selectedStore) return;
     // waiting animation
     $segmentationSubmit.toggleClass(btnLoading);
     // construct the path
-    const $selectedStore = $storeSelect.val();
-    // move this into it's own function?
-    if ($selectedStore === 'danforth') {
-      // put these store strings in constants?
-      store = danforth;
-      const fullPath = pathConstructor(main, store, products, destination);
-      // window.open(fullPath); // new window
-      window.location.href = fullPath; // same window
-      // reset URL variables
-      main = false;
-      store = undefined;
-      products = false;
-      destination = undefined;
-      $storeSelect.prop('selectedIndex', 0); // resets the select field
-      // destroy the modal – convert into it's own function
-      // $segmentationModal.removeClass(activeSegmentation);
-      // $html.removeClass(disableScroll);
-      // $body.removeClass(disableScroll);
-    } else if ($selectedStore === 'liberty') {
-      store = liberty;
-      const fullPath = pathConstructor(main, store, products, destination);
-      // window.open(fullPath); // new window
-      window.location.href = fullPath; // same window
-      // reset URL variables
-      main = false;
-      store = undefined;
-      products = false;
-      destination = undefined;
-      $storeSelect.prop('selectedIndex', 0); // resets the select field
-      // destroy the modal – convert into it's own function
-      // $segmentationModal.removeClass(activeSegmentation);
-      // $html.removeClass(disableScroll);
-      // $body.removeClass(disableScroll);
-    } else if ($selectedStore === 'utopia-lawrence') {
-      store = utopiaLawrence;
-      const fullPath = pathConstructor(main, store, products, destination);
-      // window.open(fullPath); // new window
-      window.location.href = fullPath; // same window
-      // reset URL variables
-      main = false;
-      store = undefined;
-      products = false;
-      destination = undefined;
-      $storeSelect.prop('selectedIndex', 0); // resets the select field
-      // destroy the modal – convert into it's own function
-      // $segmentationModal.removeClass(activeSegmentation);
-      // $html.removeClass(disableScroll);
-      // $body.removeClass(disableScroll);
-    }
+    store = `${getMenuSlug(selectedStore)}${menuQuery}`;
+    window.location.href = pathConstructor(main, store, products, destination);
+    // reset URL variables
+    main = false;
+    store = undefined;
+    products = false;
+    destination = undefined;
+    $storeSelect.prop('selectedIndex', 0); // resets the select field
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') {
         $segmentationSubmit.removeClass(btnLoading); // was toggleClass
