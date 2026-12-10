@@ -45,12 +45,10 @@ const dutchieTopLevel = '/cannabis-store-menu/'; // top-level revised
 // Stores
 // const danforth = 'canvas'; // danforth main
 // const liberty = 'canvas-liberty'; // liberty main
-// const mountDennis = 'canvas-weston'; // mount dennis main
 
 const danforth = 'danforth-dispensary?dtche%5B'; // danforth main revised
 const liberty = 'liberty-village-dispensary?dtche%5B'; // liberty main revised
-const mountDennis = 'mount-dennis-dispensary?dtche%5B'; // mount dennis main revised
-const harbord = 'harbord-village-dispensary?dtche%5B'; // harbord village
+const utopiaLawrence = 'utopia-lawrence-dispensary?dtche%5B'; // utopia lawrence
 
 // Destinations
 // const specials = 'specials'; // specials category
@@ -228,10 +226,10 @@ const ShopSegmentation = () => {
         $("#shop-segmentation-select option[value='danforth']").remove();
       } else if (window.location.href.indexOf('liberty-village') > -1) {
         $("#shop-segmentation-select option[value='liberty']").remove();
-      } else if (window.location.href.indexOf('mount-dennis') > -1) {
-        $("#shop-segmentation-select option[value='mount-dennis']").remove();
-      } else if (window.location.href.indexOf('harbord-village') > -1) {
-        $("#shop-segmentation-select option[value='harbord']").remove();
+      } else if (window.location.href.indexOf('utopia-lawrence') > -1) {
+        $(
+          "#shop-segmentation-select option[value='utopia-lawrence']"
+        ).remove();
       }
       // change the header text
       $modalHeader.html('Please select another cannabis store location below');
@@ -441,23 +439,8 @@ const ShopSegmentation = () => {
       // $segmentationModal.removeClass(activeSegmentation);
       // $html.removeClass(disableScroll);
       // $body.removeClass(disableScroll);
-    } else if ($selectedStore === 'mount-dennis') {
-      store = mountDennis;
-      const fullPath = pathConstructor(main, store, products, destination);
-      // window.open(fullPath); // new window
-      window.location.href = fullPath; // same window
-      // reset URL variables
-      main = false;
-      store = undefined;
-      products = false;
-      destination = undefined;
-      $storeSelect.prop('selectedIndex', 0); // resets the select field
-      // destroy the modal – convert into it's own function
-      // $segmentationModal.removeClass(activeSegmentation);
-      // $html.removeClass(disableScroll);
-      // $body.removeClass(disableScroll);
-    } else if ($selectedStore === 'harbord') {
-      store = harbord;
+    } else if ($selectedStore === 'utopia-lawrence') {
+      store = utopiaLawrence;
       const fullPath = pathConstructor(main, store, products, destination);
       // window.open(fullPath); // new window
       window.location.href = fullPath; // same window
